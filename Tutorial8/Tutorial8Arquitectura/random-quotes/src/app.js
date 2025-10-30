@@ -1,5 +1,5 @@
 const express = require('express')
-const { quotes, getRandomQuote } = require('./quotes')
+const { quotes, getRandomQuote, addQuote } = require('./quotes')
 function createApp() {
     const app = express()
     app.use(express.json())
@@ -33,6 +33,17 @@ function createApp() {
         }
         return res.json(quote)
     })
+    app.post('/quotes', (req, res) => {
+        const { text, author } = req.body
+
+        if (!text || !author) {
+            return res.status(400).json({ error: 'Both text and author are required.' })
+        }
+
+        const newQuote = addQuote({ text, author })
+        res.status(201).json(newQuote)
+    })
+    
     return app
 }
 module.exports = { createApp }

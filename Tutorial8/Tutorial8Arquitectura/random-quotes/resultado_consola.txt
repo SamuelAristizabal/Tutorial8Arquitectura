@@ -1,0 +1,67 @@
+PS C:\Users\usuario> docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+PS C:\Users\usuario> docker swarm init
+Swarm initialized: current node (svlopo3svru24skbkmcqtn47q) is now a manager.
+
+To add a worker to this swarm, run the following command:
+
+    docker swarm join --token SWMTKN-1-4oncpp21c1u7t6746s852hbxtcebg7fdj1q0o5dr90itrb4u3d-33w627pmt4hv3gzywf2n2ijrw 192.168.65.3:2377
+
+To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
+PS C:\Users\usuario> docker node ls
+ID                            HOSTNAME         STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+svlopo3svru24skbkmcqtn47q *   docker-desktop   Ready     Active         Leader           28.4.0
+PS C:\Users\usuario> docker network create --driver overlay random-quotes-net
+6kvolq33jt28mdkndk0adbc9g
+PS C:\Users\usuario> docker service create --name random-quotes-service --replicas 3 --publish published=3001,target=3000 --network random-quotes-net random-quotes:latest
+image random-quotes:latest could not be accessed on a registry to record
+its digest. Each node will access random-quotes:latest independently,
+possibly leading to different nodes running different
+versions of the image.
+
+ud9krrjedionetom16m6vu8ur
+overall progress: 3 out of 3 tasks
+1/3: running   [==================================================>]
+2/3: running   [==================================================>]
+3/3: running   [==================================================>]
+verify: Service ud9krrjedionetom16m6vu8ur converged
+PS C:\Users\usuario> docker service ls
+ID             NAME                    MODE         REPLICAS   IMAGE                  PORTS
+ud9krrjedion   random-quotes-service   replicated   3/3        random-quotes:latest   *:3001->3000/tcp
+PS C:\Users\usuario> curl http://localhost:3001/quotes/random
+
+
+StatusCode        : 200
+StatusDescription : OK
+Content           : {"id":5,"text":"If you automate a mess, you get an automated mess.","author":"Rod Michael"}
+RawContent        : HTTP/1.1 200 OK
+                    Connection: keep-alive
+                    Keep-Alive: timeout=5
+                    Content-Length: 91
+                    Content-Type: application/json; charset=utf-8
+                    Date: Thu, 30 Oct 2025 01:38:27 GMT
+                    ETag: W/"5b-6tFI0yY45q34T7khFo2k...
+Forms             : {}
+Headers           : {[Connection, keep-alive], [Keep-Alive, timeout=5], [Content-Length, 91], [Content-Type,
+                    application/json; charset=utf-8]...}
+Images            : {}
+InputFields       : {}
+Links             : {}
+ParsedHtml        : mshtml.HTMLDocumentClass
+RawContentLength  : 91
+
+
+
+PS C:\Users\usuario>
+
+
+
+# Resultados tras punto 15
+PS C:\Users\usuario> Invoke-RestMethod -Uri "http://localhost:3001/quotes" -Method POST -Body '{"text":"This is a new random quote.","author":"Samuel"}' -ContentType "application/json"
+
+id text                        author
+-- ----                        ------
+11 This is a new random quote. Samuel
+
+
+PS C:\Users\usuario>
