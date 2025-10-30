@@ -34,16 +34,24 @@ function createApp() {
         return res.json(quote)
     })
     app.post('/quotes', (req, res) => {
-        const { text, author } = req.body
+        const { text, author } = req.body;
 
+        // Validación
         if (!text || !author) {
-            return res.status(400).json({ error: 'Both text and author are required.' })
+            return res.status(400).json({ error: 'Both text and author are required.' });
         }
 
-        const newQuote = addQuote({ text, author })
-        res.status(201).json(newQuote)
-    })
-    
+        try {
+            const newQuote = addQuote({ text, author });
+            console.log(`Nueva frase guardada: ${text} - ${author}`);
+            res.status(201).json(newQuote);
+        } catch (err) {
+            console.error('Error al guardar la frase:', err);
+            res.status(500).json({ error: 'Error al guardar la frase.' });
+        }
+    });
+
+
     return app
 }
 module.exports = { createApp }

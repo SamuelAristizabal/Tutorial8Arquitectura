@@ -4,25 +4,27 @@
  "description": "Educational Express service that serves random quotes and demonstrates Docker & Docker Swarm deployment.",
  "main": "src/server.js",
  "scripts": {
- "start": "node src/server.js",
- "dev": "nodemon src/server.js",
- "lint": "echo \"No linter configured\" && exit 0",
- "test": "echo \"No tests yet\" && exit 0"
+  "start": "node src/server.js",
+  "dev": "nodemon src/server.js",
+  "lint": "echo \"No linter configured\" && exit 0",
+  "test": "jest"
  },
  "keywords": [
- "express",
- "docker",
- "tutorial"
+  "express",
+  "docker",
+  "tutorial"
  ],
  "author": "Sebastian Gomez <seagomezar@gmail.com> (http://www.sebasgo.dev/)",
  "license": "ISC",
  "engines": {
- "node": ">=20.0.0"
+  "node": ">=20.0.0"
  },
  "dependencies": {
- "express": "^5.1.0"
+  "express": "^5.1.0"
  },
  "devDependencies": {
- "nodemon": "^3.1.10"
+  "jest": "^30.2.0",
+  "nodemon": "^3.1.10",
+  "supertest": "^7.1.4"
  }
 }

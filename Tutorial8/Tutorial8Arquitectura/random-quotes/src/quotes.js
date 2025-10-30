@@ -1,9 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const filePath = path.join(__dirname, 'data', 'quotes.json');
+const filePath = path.join(__dirname, '..', 'data', 'quotes.json');
 
-// Función auxiliar para leer el archivo
 function loadQuotes() {
   try {
     const data = fs.readFileSync(filePath, 'utf8');
